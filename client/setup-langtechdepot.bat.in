@@ -62,9 +62,13 @@ REM actually worked.
 set RC=%ERRORLEVEL%
 del "%PAYLOAD%" >nul 2>&1
 REM No pause when arguments were given: whoever typed them is already at a
-REM Command Prompt, and the window stays open anyway. Double-clicked, or
-REM run with no arguments, the window must wait to be read.
-if "%~1"=="" (
+REM Command Prompt, and the window stays open anyway. Double-clicked, run
+REM with no arguments, or opened from the Change my Assets shortcut (which
+REM passes -FromShortcut), the window must wait to be read.
+set "LTD_PAUSE="
+if "%~1"=="" set "LTD_PAUSE=1"
+if /i "%~1"=="-FromShortcut" set "LTD_PAUSE=1"
+if defined LTD_PAUSE (
     echo.
     pause
 )

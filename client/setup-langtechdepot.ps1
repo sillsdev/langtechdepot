@@ -29,7 +29,11 @@ param(
     # by (without ".bat"), both passed in by the .bat. $Self is what gets
     # copied to modify-langtechdepot.bat; $InvokedAs tells the two names apart.
     [string]$Self = "",
-    [string]$InvokedAs = ""
+    [string]$InvokedAs = "",
+    # Passed by the "Change my Assets" shortcut, so that someone who clicked
+    # it is not told they "didn't specify any changes" - that greeting is
+    # for someone who typed modify-langtechdepot with nothing after it.
+    [switch]$FromShortcut
 )
 
 $ErrorActionPreference = "Stop"
@@ -104,6 +108,9 @@ if ($CliMode) {
         Show-Usage
         Exit-Script -Code 2
     }
+} elseif ($FromShortcut) {
+    Write-Host "LangTechDepot $LTD_VERSION - Change my Assets"
+    Write-Host ""
 } elseif ($ScriptName -eq "modify-langtechdepot") {
     Write-Host "LangTechDepot $LTD_VERSION"
     Write-Host "modify-langtechdepot: You didn't specify any changes. Please respond to the dialog appearing soon:"
@@ -967,6 +974,9 @@ if (Test-Path $ModifyBat) {
         $wsh = New-Object -ComObject WScript.Shell
         $lnk = $wsh.CreateShortcut($ChangeLink)
         $lnk.TargetPath       = $ModifyBat
+        # Rewritten on every run, so shortcuts made by earlier versions get
+        # this too. The .bat still pauses at the end when it sees it.
+        $lnk.Arguments        = "-FromShortcut"
         $lnk.WorkingDirectory = $BIN_DIR
         $lnk.Description      = "Choose which LangTechDepot folders this computer keeps"
         $lnk.Save()

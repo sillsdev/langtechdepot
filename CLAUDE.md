@@ -198,7 +198,10 @@ only stops the reconciler from re-adding it.
   our `syncthing.exe`) as `modify-langtechdepot.bat`, and adds that folder to the user
   PATH (HKCU, no admin). `modify-langtechdepot add|ignore <ids>` / `list` go through
   the same code as the dialog but change only the folders named, with no dialog and no
-  pause; with no arguments it is the ordinary installer. Command-line features go into
+  pause; with no arguments it is the ordinary installer. The "Change my Assets" shortcut
+  passes `-FromShortcut`, which only changes the greeting (no "You didn't specify any
+  changes", which is for someone who typed the bare command); the `.bat` treats it as
+  no arguments and still pauses at the end. Command-line features go into
   `setup-langtechdepot.ps1`; don't bring back a separate Windows subscribe script — two
   programs doing one job drift apart.
 - **Syncthing's config PATCH replaces child arrays wholesale**, so `share_catalog_with()`
