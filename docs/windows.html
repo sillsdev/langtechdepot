@@ -36,7 +36,11 @@
   <section class="step">
     <div class="num">1</div>
     <h3>Get your token</h3>
-    <p>Fill in the short form on our server. We check each request by hand,
+    <p>If you have already received a token for <strong>this computer</strong>,
+    <a href="#step2">skip to step&nbsp;2</a> and download the latest version. If this
+    computer is already set up, the installer recognises it and won&rsquo;t ask
+    for a token; if not, it asks for the one you received.</p>
+    <p>Otherwise, fill in the short form on our server. We check each request by hand,
     then email you a <strong>token</strong> &mdash; a long password that works
     once, on this one computer.</p>
     <div class="art">
@@ -63,7 +67,7 @@
   </section>
 
   <!-- 2 -------------------------------------------------------------- -->
-  <section class="step">
+  <section class="step" id="step2">
     <div class="num">2</div>
     <h3>Download the installer</h3>
     <p>One small file. Your <strong>Downloads</strong> folder is a fine place
@@ -86,7 +90,7 @@
       </svg>
     </div>
     <a class="btn big" href="downloads/langtechdepot-windows.zip" download>Download for Windows</a>
-    <span class="sub-btn">langtechdepot-windows.zip &middot; version <!--LTD_VERSION-->dev<!--/LTD_VERSION--> &middot; about 20&nbsp;KB</span>
+    <span class="sub-btn">langtechdepot-windows.zip &middot; version <!--LTD_VERSION-->dev<!--/LTD_VERSION--> &middot; about 28&nbsp;KB</span>
     <div class="note">
       <strong>No need to unzip it.</strong> Double-click the downloaded file
       and a window opens showing two files: the installer,
@@ -130,7 +134,7 @@
     </div>
     <div class="note">
       <strong>If it says it could not get Syncthing:</strong>
-      this machine has no <em>winget</em>, or winget could not reach the
+      this computer has no <em>winget</em>, or winget could not reach the
       internet. Download Syncthing for Windows from
       <a href="https://syncthing.net/downloads/">syncthing.net/downloads</a>
       (the 64-bit archive) and take <code>syncthing.exe</code> out of it. Then
@@ -199,8 +203,10 @@
       <strong>Change my Assets</strong> and the new ones will be in the list.
     </div>
     <p>That is the whole setup. Syncthing starts with your computer from now on
-    and keeps those folders current by itself. The folders only ever receive
-    &mdash; nothing on your machine is sent anywhere.</p>
+    and keeps those folders current by itself. Nothing of yours is ever sent
+    anywhere: your computer only receives LangTechDepot&rsquo;s files, and passes
+    those on to other LangTechDepot computers nearby, so that they don&rsquo;t
+    each have to download them.</p>
     <p>Afterwards, everything is in one place for everyone. Open
     <strong>File Explorer</strong>, and under <strong>Quick access</strong>
     double-click <strong>LangTechDepot</strong>. Inside it:</p>
@@ -220,8 +226,8 @@
   </section>
 
   <div class="note">
-    <strong>Setting up a second machine?</strong>
-    Start again at step 1: each machine needs its own token.
+    <strong>Setting up a second computer?</strong>
+    Start again at step 1: each computer needs its own token.
   </div>
   <div class="note">
     <strong>Stuck?</strong> <a href="help.html">The help page</a> covers what
